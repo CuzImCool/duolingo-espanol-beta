@@ -1,3 +1,4 @@
+
 <style>
 html,body{margin:0!important;padding:0!important;background:#07180c!important;overflow-x:hidden}
 #itu-theme,#itu-theme *{box-sizing:border-box;cursor:none!important}
@@ -247,19 +248,24 @@ crumb.textContent=Math.random()>.5?'💚':'✨';
 crumb.style.left=(e.clientX+(Math.random()*10-5))+'px';
 crumb.style.top=(e.clientY+(Math.random()*10-5))+'px';
 crumb.style.setProperty('--crumb-x',(Math.random()*24-12)+'px');
-crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px');
+crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px';
 document.body.appendChild(crumb);
 setTimeout(function(){crumb.remove()},750);
 
 lastX=e.clientX;lastY=e.clientY;lastTime=now;
 });
 
+/* CHESS.COM API PROXY (helps with browser CORS restrictions) */
+function chessApi(url){
+return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
+}
+
 /* LOAD PROFILE PICTURES */
 function loadAvatar(username,imageId,fallbackId,letter){
 var avatar=document.getElementById(imageId);
 var fallback=document.getElementById(fallbackId);
-fetch('https://api.chess.com/pub/player/'+username)
-.then(function(r){if(!r.ok)throw Error();return r.json()})
+chessApi('https://api.chess.com/pub/player/'+username)
+.then(function(r){if(!r.ok)throw Error();return r.json})
 .then(function(profile){
 if(profile.avatar){
 avatar.onload=function(){avatar.style.display='block';fallback.style.display='none'};
@@ -272,7 +278,7 @@ avatar.src=profile.avatar;
 loadAvatar('chloexx7','hawk-live-avatar','hawk-avatar-fallback','C');
 
 /* LIVE CLUB MEMBER COUNT */
-fetch('https://api.chess.com/pub/club/duolingo-espanol-beta')
+chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta')
 .then(function(r){if(!r.ok)throw Error();return r.json()})
 .then(function(club){var count=document.getElementById('duo-member-count');if(count&&club.members_count!=null)count.textContent=club.members_count;})
 .catch(function(){var count=document.getElementById('duo-member-count');if(count)count.textContent='—';});
@@ -281,7 +287,7 @@ fetch('https://api.chess.com/pub/club/duolingo-espanol-beta')
 function loadNewestMembers(){
 var list=document.getElementById('itu-new-members');
 if(!list)return;
-fetch('https://api.chess.com/pub/club/duolingo-espanol-beta/members')
+chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta/members')
 .then(function(r){if(!r.ok)throw Error('Member list unavailable');return r.json()})
 .then(function(data){
 var all=[];
@@ -306,7 +312,7 @@ var name=document.createElement('div');name.className='new-member-name';name.tex
 var date=document.createElement('div');date.className='new-member-date';date.textContent=member.joined?'JOINED '+new Date(Number(member.joined)*1000).toLocaleDateString():'Recently joined';info.appendChild(date);
 var rank=document.createElement('div');rank.className='new-member-rank';rank.textContent='#'+(index+1);
 card.appendChild(link);card.appendChild(info);card.appendChild(rank);list.appendChild(card);
-fetch('https://api.chess.com/pub/player/'+encodeURIComponent(lower))
+chessApi('https://api.chess.com/pub/player/'+encodeURIComponent(lower))
 .then(function(r){if(!r.ok)throw Error();return r.json();})
 .then(function(profile){if(profile.avatar){var img=document.createElement('img');img.alt=username+' profile picture';img.src=profile.avatar;img.onerror=function(){avatar.textContent=username.charAt(0).toUpperCase();};avatar.textContent='';avatar.appendChild(img);}})
 .catch(function(){});
