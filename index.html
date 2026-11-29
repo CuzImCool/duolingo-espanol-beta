@@ -1,3 +1,4 @@
+
 <style>
 html,body{margin:0!important;padding:0!important;background:#07180c!important;overflow-x:hidden}
 #itu-theme,#itu-theme *{box-sizing:border-box;cursor:none!important}
@@ -74,8 +75,8 @@ overflow-wrap:anywhere
 
 #itu-theme .preview-underline{
 width:105px;height:3px;margin:17px auto 0;
-background:linear-gradient(90deg,transparent,#a4ff68,#58e66a,transparent);
-box-shadow:0 0 12px #42ff55;border-radius:5px
+background:linear-gradient(90deg,transparent,var(--theme-accent),var(--theme-accent2),transparent);
+box-shadow:0 0 12px var(--theme-glow);border-radius:5px
 }
 
 #itu-theme .hawk-profile{
@@ -170,29 +171,63 @@ font-size:19px;font-weight:900;color:#fff
 #itu-theme .new-member-name{font-size:12px;font-weight:900;color:#fff;overflow-wrap:anywhere}
 #itu-theme .new-member-date{font-size:9px;color:#aaa;margin-top:3px;letter-spacing:1px}
 #itu-theme .new-member-rank{font-size:9px;color:var(--theme-accent);letter-spacing:1px;white-space:nowrap}
+
+/* KEEP EVERYTHING ON THE SAME GREEN THEME */
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .member-counter,
+#itu-theme .new-members-box,
+#itu-theme .new-member-card,
+#itu-theme button,
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap,
+#itu-theme .new-member-avatar{
+transition:background .25s,border-color .25s,box-shadow .25s,transform .25s;
+}
+
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .new-members-box:hover{
+border-color:var(--theme-accent);
+box-shadow:0 0 15px var(--theme-glow);
+transform:translateY(-2px);
+}
 </style>
 
 <div id="itu-theme" data-palette="0" style="position:relative;background:linear-gradient(145deg,#102b16,#183d20,#0b2612);color:#fff;padding:15px;border:1px solid #62d957;border-radius:14px;font-family:Arial,sans-serif;box-shadow:0 0 18px #42ff55;">
 
 <button id="preview-color-button" class="theme-button" data-hover-button onclick="
 var b=document.getElementById('itu-theme');
-var palettes=[
-{name:'DUOLINGO GREEN',bg:'linear-gradient(145deg,#102b16,#183d20,#0b2612)',panel:'linear-gradient(135deg,#1c4524,#24552b,#163b1c)',soft:'#286d35',accent:'#a4ff68',accent2:'#58e66a',border:'#62d957',glow:'#42ff55'},
-{name:'LIME',bg:'linear-gradient(145deg,#142b10,#263e18,#12320f)',panel:'linear-gradient(135deg,#2b521c,#345e24,#20451a)',soft:'#3a7830',accent:'#d1ff70',accent2:'#83ff58',border:'#8ee64b',glow:'#7dff42'},
-{name:'FOREST',bg:'linear-gradient(145deg,#061e13,#0e3824,#123b1d)',panel:'linear-gradient(135deg,#174b30,#1d5a35,#174126)',soft:'#246a40',accent:'#a9ff9b',accent2:'#62ff92',border:'#54d982',glow:'#3dff87'},
-{name:'EMERALD',bg:'linear-gradient(145deg,#06291c,#064a35,#0d3829)',panel:'linear-gradient(135deg,#0d5039,#166047,#124832)',soft:'#21764e',accent:'#98ffb6',accent2:'#4df58d',border:'#4bdb91',glow:'#48ffb1'}
-];
-var n=(Number(b.getAttribute('data-palette'))+1)%palettes.length;
-b.setAttribute('data-palette',n);
-var p=palettes[n];
-['bg','panel','accent','accent2','border','glow','soft'].forEach(function(k){b.style.setProperty('--theme-'+k,p[k])});
-b.style.setProperty('--cursor-glow',p.glow);
-b.style.background=p.bg;b.style.borderColor=p.border;b.style.boxShadow='0 0 18px '+p.glow;
-b.querySelectorAll('.hawk-profile,.watch-profile,.member-counter,.new-members-box').forEach(function(e){e.style.background=p.panel;e.style.borderColor=p.border});
-b.querySelectorAll('.new-member-card').forEach(function(e){e.style.background=p.bg;e.style.borderColor=p.border});
-b.querySelectorAll('.hawk-avatar-wrap,.watch-avatar-wrap').forEach(function(e){e.style.background='linear-gradient(135deg,'+p.accent+','+p.accent2+')';e.style.boxShadow='0 0 13px '+p.glow});
-this.innerText='💚 '+p.name+' • NEXT';
-">💚 DUOLINGO MODE</button>
+var p={
+bg:'linear-gradient(145deg,#102b16,#183d20,#0b2612)',
+panel:'linear-gradient(135deg,#1c4524,#24552b,#163b1c)',
+soft:'#286d35',
+accent:'#a4ff68',
+accent2:'#58e66a',
+border:'#62d957',
+glow:'#42ff55'
+};
+['bg','panel','accent','accent2','border','glow','soft'].forEach(function(k){
+b.style.setProperty('--theme-'+k,p[k]);
+});
+b.style.background=p.bg;
+b.style.borderColor=p.border;
+b.style.boxShadow='0 0 18px '+p.glow;
+b.querySelectorAll('.hawk-profile,.watch-profile,.member-counter,.new-members-box').forEach(function(e){
+e.style.background=p.panel;
+e.style.borderColor=p.border;
+});
+b.querySelectorAll('.new-member-card').forEach(function(e){
+e.style.background=p.bg;
+e.style.borderColor=p.border;
+});
+b.querySelectorAll('.hawk-avatar-wrap,.watch-avatar-wrap,.new-member-avatar').forEach(function(e){
+e.style.background=p.border;
+e.style.boxShadow='0 0 13px '+p.glow;
+});
+this.innerText='💚 DUOLINGO GREEN';
+">💚 DUOLINGO GREEN</button>
 
 <button class="theme-button" data-hover-button onclick="
 var box=document.getElementById('itu-theme');
@@ -335,7 +370,7 @@ crumb.textContent=Math.random()>.5?'💚':'✨';
 crumb.style.left=(e.clientX+(Math.random()*10-5))+'px';
 crumb.style.top=(e.clientY+(Math.random()*10-5))+'px';
 crumb.style.setProperty('--crumb-x',(Math.random()*24-12)+'px');
-crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px';
+crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px');
 document.body.appendChild(crumb);
 setTimeout(function(){crumb.remove()},750);
 
