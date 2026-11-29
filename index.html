@@ -1,10 +1,21 @@
 
 <style>
-html,body{margin:0!important;padding:0!important;background:#07180c!important;overflow-x:hidden}
-#itu-theme,#itu-theme *{box-sizing:border-box;cursor:none!important}
+html,body{
+margin:0!important;
+padding:0!important;
+background:#07180c!important;
+overflow-x:hidden;
+}
+
+#itu-theme,#itu-theme *{
+box-sizing:border-box;
+cursor:none!important;
+}
 
 #itu-theme{
-width:100%;min-height:100vh;line-height:1.4;
+width:100%;
+min-height:100vh;
+line-height:1.4;
 --theme-bg:linear-gradient(145deg,#102b16,#183d20,#0b2612);
 --theme-panel:linear-gradient(135deg,#1c4524,#24552b,#163b1c);
 --theme-accent:#a4ff68;
@@ -14,15 +25,24 @@ width:100%;min-height:100vh;line-height:1.4;
 --theme-soft:#286d35;
 }
 
+/* HEART CURSOR */
 #itu-cookie-cursor{
-position:fixed;z-index:2147483647;pointer-events:none;display:none;
-font-size:24px;transform:translate(3px,3px);
-filter:drop-shadow(0 0 8px #54ff68)
+position:fixed;
+z-index:2147483647;
+pointer-events:none;
+display:none;
+font-size:24px;
+transform:translate(3px,3px);
+filter:drop-shadow(0 0 8px #54ff68);
 }
 
+/* CURSOR TRAIL */
 .cookie-crumb{
-position:fixed;z-index:2147483646;pointer-events:none;
-font-size:11px;animation:crumbFade .7s ease-out forwards
+position:fixed;
+z-index:2147483646;
+pointer-events:none;
+font-size:11px;
+animation:crumbFade .7s ease-out forwards;
 }
 
 @keyframes crumbFade{
@@ -30,27 +50,39 @@ font-size:11px;animation:crumbFade .7s ease-out forwards
 100%{opacity:0;transform:translate(var(--crumb-x),var(--crumb-y)) scale(.2)}
 }
 
-#itu-theme button{font-family:Arial,sans-serif;transition:all .22s ease}
+/* BUTTONS */
+#itu-theme button{
+font-family:Arial,sans-serif;
+transition:all .22s ease;
+}
+
 #itu-theme button[data-hover-button]:hover{
 transform:translateY(-3px) scale(1.02);
 filter:brightness(1.2);
-box-shadow:0 0 16px var(--theme-glow),0 0 28px var(--theme-glow)
+box-shadow:0 0 16px var(--theme-glow),0 0 28px var(--theme-glow);
 }
 
 #itu-theme .theme-button{
-display:block;width:100%;
+display:block;
+width:100%;
 background:linear-gradient(135deg,var(--theme-panel),var(--theme-soft));
 color:var(--theme-accent);
 border:1px solid var(--theme-border);
-border-radius:12px;padding:12px;
-font-weight:bold;letter-spacing:2px;
+border-radius:12px;
+padding:12px;
+font-weight:bold;
+letter-spacing:2px;
 box-shadow:0 0 10px var(--theme-glow);
 }
 
+/* OWL RAIN */
 #itu-theme .itu-cat-rain{
-position:absolute;top:-40px;z-index:9999;pointer-events:none;
+position:absolute;
+top:-40px;
+z-index:9999;
+pointer-events:none;
 animation:cookieFall linear forwards;
-filter:drop-shadow(0 0 8px #65ff68)
+filter:drop-shadow(0 0 8px #65ff68);
 }
 
 @keyframes cookieFall{
@@ -60,99 +92,248 @@ filter:drop-shadow(0 0 8px #65ff68)
 100%{transform:translateY(750px) rotate(360deg);opacity:0}
 }
 
+/* TITLE */
 #itu-theme .preview-header{
-text-align:center;padding:32px 5px 27px;margin-bottom:12px;width:100%;overflow:hidden
+text-align:center;
+padding:32px 5px 27px;
+margin-bottom:12px;
+width:100%;
+overflow:hidden;
 }
 
 #itu-theme .preview-title{
-display:block;width:100%;
+display:block;
+width:100%;
 font-size:clamp(38px,9vw,55px);
-font-weight:1000;letter-spacing:9px;line-height:1.2;
-color:var(--theme-accent);text-align:center;
+font-weight:1000;
+letter-spacing:9px;
+line-height:1.2;
+color:var(--theme-accent);
+text-align:center;
 text-shadow:0 0 5px var(--theme-accent),0 0 12px var(--theme-glow),0 0 25px var(--theme-glow);
-overflow-wrap:anywhere
+overflow-wrap:anywhere;
 }
 
 #itu-theme .preview-underline{
-width:105px;height:3px;margin:17px auto 0;
+width:105px;
+height:3px;
+margin:17px auto 0;
 background:linear-gradient(90deg,transparent,#a4ff68,#58e66a,transparent);
-box-shadow:0 0 12px #42ff55;border-radius:5px
+box-shadow:0 0 12px #42ff55;
+border-radius:5px;
 }
 
+/* OWNER */
 #itu-theme .hawk-profile{
-text-align:center;padding:14px 8px;margin-bottom:12px;
-border:1px solid var(--theme-border);border-radius:11px;
-background:var(--theme-panel);overflow:hidden;transition:.25s
+text-align:center;
+padding:14px 8px;
+margin-bottom:12px;
+border:1px solid var(--theme-border);
+border-radius:11px;
+background:var(--theme-panel);
+overflow:hidden;
+transition:.25s;
 }
 
 #itu-theme .hawk-avatar-wrap{
-width:78px;height:78px;margin:10px auto;border-radius:50%;
-padding:3px;background:var(--theme-border);
-box-shadow:0 0 9px var(--theme-glow);transition:all .25s
+width:78px;
+height:78px;
+margin:10px auto;
+border-radius:50%;
+padding:3px;
+background:var(--theme-border);
+box-shadow:0 0 9px var(--theme-glow);
+transition:all .25s;
 }
 
 #itu-theme .hawk-avatar-wrap:hover{
-transform:scale(1.08);filter:brightness(1.2);
-box-shadow:0 0 16px var(--theme-glow),0 0 28px var(--theme-glow)
+transform:scale(1.08);
+filter:brightness(1.2);
+box-shadow:0 0 16px var(--theme-glow),0 0 28px var(--theme-glow;
 }
 
 #itu-theme .hawk-avatar-inner{
-width:100%;height:100%;border-radius:50%;
-background:#12331b;display:flex;align-items:center;justify-content:center;
-overflow:hidden;font-size:34px;font-weight:900;color:#fff
+width:100%;
+height:100%;
+border-radius:50%;
+background:#12331b;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+font-size:34px;
+font-weight:900;
+color:#fff;
 }
 
-#itu-theme #hawk-live-avatar{width:100%;height:100%;object-fit:cover;display:none}
-#itu-theme .hawk-name{font-size:18px;font-weight:900;letter-spacing:2px;color:#fff;overflow-wrap:anywhere}
-#itu-theme .hawk-owner-label{font-size:9px;letter-spacing:4px;color:var(--theme-accent);margin-bottom:5px}
+#itu-theme #hawk-live-avatar{
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+}
+
+#itu-theme .hawk-name{
+font-size:18px;
+font-weight:900;
+letter-spacing:2px;
+color:#fff;
+overflow-wrap:anywhere;
+}
+
+#itu-theme .hawk-owner-label{
+font-size:9px;
+letter-spacing:4px;
+color:var(--theme-accent);
+margin-bottom:5px;
+}
 
 #itu-theme .profile-name-link{
-text-decoration:none!important;color:inherit!important;
+text-decoration:none!important;
+color:inherit!important;
 }
 
+/* MEMBER COUNT */
 #itu-theme .member-counter{
-background:var(--theme-panel);border:1px solid var(--theme-border);
-border-radius:11px;padding:17px 12px;margin:12px 0;text-align:center;transition:.25s
+background:var(--theme-panel);
+border:1px solid var(--theme-border);
+border-radius:11px;
+padding:17px 12px;
+margin:12px 0;
+text-align:center;
+transition:.25s;
 }
 
-#itu-theme .member-heading{font-size:10px;font-weight:bold;letter-spacing:4px;color:var(--theme-accent);margin-bottom:9px}
-#itu-theme .member-number{font-size:38px;font-weight:900;line-height:1.15;color:var(--theme-accent2);text-shadow:0 0 12px var(--theme-glow)}
-#itu-theme .member-caption{font-size:10px;letter-spacing:3px;color:var(--theme-accent2);margin-top:7px}
-#itu-theme .member-status{font-size:10px;color:#aaa;margin-top:9px}
-#itu-theme .member-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35d66f;margin-right:5px;box-shadow:0 0 8px #35d66f}
+#itu-theme .member-heading{
+font-size:10px;
+font-weight:bold;
+letter-spacing:4px;
+color:var(--theme-accent);
+margin-bottom:9px;
+}
 
+#itu-theme .member-number{
+font-size:38px;
+font-weight:900;
+line-height:1.15;
+color:var(--theme-accent2);
+text-shadow:0 0 12px var(--theme-glow);
+}
+
+#itu-theme .member-caption{
+font-size:10px;
+letter-spacing:3px;
+color:var(--theme-accent2);
+margin-top:7px;
+}
+
+#itu-theme .member-status{
+font-size:10px;
+color:#aaa;
+margin-top:9px;
+}
+
+#itu-theme .member-dot{
+display:inline-block;
+width:7px;
+height:7px;
+border-radius:50%;
+background:#35d66f;
+margin-right:5px;
+box-shadow:0 0 8px #35d66f;
+}
+
+/* NEW MEMBERS */
 #itu-theme .new-members-box{
-background:var(--theme-panel);border:1px solid var(--theme-border);
-border-radius:11px;padding:13px;margin:12px 0 15px;transition:.25s
+background:var(--theme-panel);
+border:1px solid var(--theme-border);
+border-radius:11px;
+padding:13px;
+margin:12px 0 15px;
+transition:.25s;
 }
 
 #itu-theme .new-members-heading{
-text-align:center;font-size:12px;font-weight:900;letter-spacing:3px;
-color:var(--theme-accent);padding:3px 0 11px;margin-bottom:11px;
-border-bottom:1px solid var(--theme-border)
+text-align:center;
+font-size:12px;
+font-weight:900;
+letter-spacing:3px;
+color:var(--theme-accent);
+padding:3px 0 11px;
+margin-bottom:11px;
+border-bottom:1px solid var(--theme-border);
 }
 
 #itu-theme .new-member-card{
-display:flex;align-items:center;gap:11px;padding:9px;margin-bottom:8px;
-background:var(--theme-bg);border:1px solid var(--theme-border);
-border-radius:8px;transition:all .2s
+display:flex;
+align-items:center;
+gap:11px;
+padding:9px;
+margin-bottom:8px;
+background:var(--theme-bg);
+border:1px solid var(--theme-border);
+border-radius:8px;
+transition:all .2s;
 }
 
-#itu-theme .new-member-card:last-child{margin-bottom:0}
-#itu-theme .new-member-card:hover{transform:translateX(3px);border-color:var(--theme-accent);background:var(--theme-soft)}
+#itu-theme .new-member-card:last-child{
+margin-bottom:0;
+}
+
+#itu-theme .new-member-card:hover{
+transform:translateX(3px);
+border-color:var(--theme-accent);
+background:var(--theme-soft);
+}
 
 #itu-theme .new-member-avatar{
-width:43px;height:43px;min-width:43px;border-radius:8px;
-background:#183c20;border:1px solid var(--theme-border);
-overflow:hidden;display:flex;align-items:center;justify-content:center;
-font-size:19px;font-weight:900;color:#fff
+width:43px;
+height:43px;
+min-width:43px;
+border-radius:8px;
+background:#183c20;
+border:1px solid var(--theme-border);
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:19px;
+font-weight:900;
+color:#fff;
 }
 
-#itu-theme .new-member-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-#itu-theme .new-member-info{min-width:0;flex:1}
-#itu-theme .new-member-name{font-size:12px;font-weight:900;color:#fff;overflow-wrap:anywhere}
-#itu-theme .new-member-date{font-size:9px;color:#aaa;margin-top:3px;letter-spacing:1px}
-#itu-theme .new-member-rank{font-size:9px;color:var(--theme-accent);letter-spacing:1px;white-space:nowrap}
+#itu-theme .new-member-avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+#itu-theme .new-member-info{
+min-width:0;
+flex:1;
+}
+
+#itu-theme .new-member-name{
+font-size:12px;
+font-weight:900;
+color:#fff;
+overflow-wrap:anywhere;
+}
+
+#itu-theme .new-member-date{
+font-size:9px;
+color:#aaa;
+margin-top:3px;
+letter-spacing:1px;
+}
+
+#itu-theme .new-member-rank{
+font-size:9px;
+color:var(--theme-accent);
+letter-spacing:1px;
+white-space:nowrap;
+}
 </style>
 
 <div id="itu-theme" style="position:relative;background:linear-gradient(145deg,#102b16,#183d20,#0b2612);color:#fff;padding:15px;border:1px solid #62d957;border-radius:14px;font-family:Arial,sans-serif;box-shadow:0 0 18px #42ff55;">
@@ -162,7 +343,8 @@ font-size:19px;font-weight:900;color:#fff
 <button class="theme-button" data-hover-button onclick="
 var box=document.getElementById('itu-theme');
 var treats=['🦉','💚','✨'];
-for(var i=0;i<32;i++){(function(){
+for(var i=0;i<32;i++){
+(function(){
 var f=document.createElement('span');
 f.className='itu-cat-rain';
 f.textContent=treats[Math.floor(Math.random()*treats.length)];
@@ -172,7 +354,9 @@ f.style.animationDuration=(2.5+Math.random()*2.5)+'s';
 f.style.animationDelay=Math.random()*1.8+'s';
 box.appendChild(f);
 setTimeout(function(){f.remove()},7500);
-})();}">🦉 💚 ✨</button>
+})();
+}
+">🦉 💚 ✨</button>
 
 <div class="preview-header">
 <div class="preview-title">DUOLINGO</div>
@@ -181,6 +365,7 @@ setTimeout(function(){f.remove()},7500);
 
 <div class="hawk-profile">
 <div class="hawk-owner-label">✦ OWNER ✦</div>
+
 <a class="profile-name-link" href="https://www.chess.com/member/chloexx7" target="_blank" rel="noopener">
 <div class="hawk-avatar-wrap">
 <div class="hawk-avatar-inner">
@@ -227,9 +412,10 @@ document.body.removeChild(temp);
 
 <script>
 (function(){
+
 var theme=document.getElementById('itu-theme');
 
-/* GREEN HEART CURSOR */
+/* HEART CURSOR */
 var cursor=document.createElement('span');
 cursor.id='itu-cookie-cursor';
 cursor.textContent='💚';
@@ -250,16 +436,24 @@ var lastX=null,lastY=null,lastTime=0;
 
 document.addEventListener('mousemove',function(e){
 if(!theme||!theme.contains(e.target)){
-lastX=null;lastY=null;return;
+lastX=null;
+lastY=null;
+return;
 }
 
 var now=Date.now();
+
 if(lastX===null){
-lastX=e.clientX;lastY=e.clientY;lastTime=now;return;
+lastX=e.clientX;
+lastY=e.clientY;
+lastTime=now;
+return;
 }
 
-var dx=e.clientX-lastX,dy=e.clientY-lastY;
+var dx=e.clientX-lastX;
+var dy=e.clientY-lastY;
 var distance=Math.sqrt(dx*dx+dy*dy);
+
 if(distance<9||now-lastTime<35)return;
 
 var crumb=document.createElement('span');
@@ -270,7 +464,10 @@ crumb.style.top=(e.clientY+(Math.random()*10-5))+'px';
 crumb.style.setProperty('--crumb-x',(Math.random()*24-12)+'px');
 crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px';
 document.body.appendChild(crumb);
-setTimeout(function(){crumb.remove()},750);
+
+setTimeout(function(){
+crumb.remove();
+},750);
 
 lastX=e.clientX;
 lastY=e.clientY;
@@ -282,39 +479,38 @@ function chessApi(url){
 return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
 }
 
-/* LOAD OWNER PROFILE PICTURE */
-function loadAvatar(username,imageId,fallbackId,letter){
-var avatar=document.getElementById(imageId);
-var fallback=document.getElementById(fallbackId);
+/* OWNER PROFILE PICTURE */
+function loadOwnerAvatar(){
+var avatar=document.getElementById('hawk-live-avatar');
+var fallback=document.getElementById('hawk-avatar-fallback');
 
-if(!avatar||!fallback)return;
-
-chessApi('https://api.chess.com/pub/player/'+username)
+chessApi('https://api.chess.com/pub/player/chloexx7')
 .then(function(r){
 if(!r.ok)throw Error('Profile unavailable');
 return r.json();
 })
 .then(function(profile){
-if(profile.avatar){
+if(!profile.avatar)throw Error('No avatar');
+
 avatar.onload=function(){
 avatar.style.display='block';
 fallback.style.display='none';
 };
+
 avatar.onerror=function(){
 avatar.style.display='none';
 fallback.style.display='block';
 };
+
 avatar.src=profile.avatar;
-}
 })
 .catch(function(){
-fallback.textContent=letter;
+fallback.textContent='C';
 });
 }
 
-loadAvatar('chloexx7','hawk-live-avatar','hawk-avatar-fallback','C');
-
-/* LIVE CLUB MEMBER COUNT */
+/* LIVE MEMBER COUNT */
+function loadMemberCount(){
 chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta')
 .then(function(r){
 if(!r.ok)throw Error();
@@ -322,14 +518,19 @@ return r.json();
 })
 .then(function(club){
 var count=document.getElementById('duo-member-count');
-if(count&&club.members_count!=null)count.textContent=club.members_count;
+if(count&&club.members_count!=null){
+count.textContent=club.members_count;
+}
 })
 .catch(function(){
 var count=document.getElementById('duo-member-count');
-if(count)count.textContent='—';
+if(count&&count.textContent==='—'){
+count.textContent='—';
+}
 });
+}
 
-/* AUTOMATIC NEWEST MEMBERS */
+/* NEWEST MEMBERS */
 function loadNewestMembers(){
 var list=document.getElementById('itu-new-members');
 if(!list)return;
@@ -340,11 +541,14 @@ if(!r.ok)throw Error('Member list unavailable');
 return r.json();
 })
 .then(function(data){
+
 var all=[];
 
 ['weekly','monthly','all_time'].forEach(function(group){
 (data[group]||[]).forEach(function(member){
-if(member&&member.username)all.push(member);
+if(member&&member.username){
+all.push(member);
+}
 });
 });
 
@@ -359,7 +563,9 @@ unique[name]=m;
 
 var newest=Object.keys(unique)
 .map(function(k){return unique[k];})
-.sort(function(a,b){return Number(b.joined||0)-Number(a.joined||0);})
+.sort(function(a,b){
+return Number(b.joined||0)-Number(a.joined||0);
+})
 .slice(0,3);
 
 list.innerHTML='';
@@ -370,29 +576,36 @@ return;
 }
 
 newest.forEach(function(member,index){
+
 var username=member.username;
 var lower=username.toLowerCase();
+var profileURL='https://www.chess.com/member/'+encodeURIComponent(lower);
 
+/* MEMBER CARD */
 var card=document.createElement('div');
 card.className='new-member-card';
 
-var link=document.createElement('a');
-link.className='profile-name-link';
-link.href='https://www.chess.com/member/'+encodeURIComponent(lower);
-link.target='_blank';
-link.rel='noopener';
+/* AVATAR LINK */
+var avatarLink=document.createElement('a');
+avatarLink.className='profile-name-link';
+avatarLink.href=profileURL;
+avatarLink.target='_blank';
+avatarLink.rel='noopener';
 
+/* AVATAR */
 var avatar=document.createElement('div');
 avatar.className='new-member-avatar';
 avatar.textContent=username.charAt(0).toUpperCase();
-link.appendChild(avatar);
+avatarLink.appendChild(avatar);
 
+/* MEMBER INFO */
 var info=document.createElement('div');
 info.className='new-member-info';
 
+/* USERNAME */
 var nameLink=document.createElement('a');
 nameLink.className='profile-name-link';
-nameLink.href=link.href;
+nameLink.href=profileURL;
 nameLink.target='_blank';
 nameLink.rel='noopener';
 
@@ -402,23 +615,30 @@ name.textContent='@'+username;
 nameLink.appendChild(name);
 info.appendChild(nameLink);
 
+/* JOIN DATE */
 var date=document.createElement('div');
 date.className='new-member-date';
-date.textContent=member.joined
-?'JOINED '+new Date(Number(member.joined)*1000).toLocaleDateString()
-:'Recently joined';
+
+if(member.joined){
+date.textContent='JOINED '+new Date(Number(member.joined)*1000).toLocaleDateString();
+}else{
+date.textContent='Recently joined';
+}
+
 info.appendChild(date);
 
+/* NUMBER */
 var rank=document.createElement('div');
 rank.className='new-member-rank';
 rank.textContent='#'+(index+1);
 
-card.appendChild(link);
+/* BUILD CARD */
+card.appendChild(avatarLink);
 card.appendChild(info);
 card.appendChild(rank);
 list.appendChild(card);
 
-/* LOAD MEMBER PROFILE PICTURE */
+/* LOAD MEMBER PROFILE PIC */
 chessApi('https://api.chess.com/pub/player/'+encodeURIComponent(lower))
 .then(function(r){
 if(!r.ok)throw Error();
@@ -428,15 +648,19 @@ return r.json();
 if(profile.avatar){
 var img=document.createElement('img');
 img.alt=username+' profile picture';
-img.src=profile.avatar;
+
 img.onerror=function(){
+avatar.innerHTML='';
 avatar.textContent=username.charAt(0).toUpperCase();
 };
+
+img.src=profile.avatar;
 avatar.textContent='';
 avatar.appendChild(img);
 }
 })
 .catch(function(){});
+
 });
 })
 .catch(function(){
@@ -444,7 +668,16 @@ list.innerHTML='<div style="text-align:center;color:var(--theme-accent);padding:
 });
 }
 
+/* INITIAL LOAD */
+loadOwnerAvatar();
+loadMemberCount();
 loadNewestMembers();
+
+/* AUTOMATIC REFRESH — EVERY 5 MINUTES */
+setInterval(function(){
+loadMemberCount();
+loadNewestMembers();
+},300000);
 
 })();
 </script>
