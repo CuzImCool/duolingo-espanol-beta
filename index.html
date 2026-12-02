@@ -310,90 +310,116 @@ setTimeout(function(){crumb.remove();},750);
 lastX=e.clientX;lastY=e.clientY;lastTime=now;
 });
 
-/* API CONNECTION WITH TIMEOUT */
-function fetchJSON(url,timeout){
-return new Promise(function(resolve,reject){
-var controller=new AbortController();
-var timer=setTimeout(function(){
-controller.abort();
-reject(Error('Request timed out'));
-},timeout||7000);
+/* CHESS.COM JSONP CONNECTION
+   Requests are queued so they run one at a time.
+   This avoids the old proxy services and reduces
+   the chance of Chess.com rate limiting requests.
+*/
+var apiQueue=Promise.resolve();
+var jsonpCounter=0;
 
-fetch(url,{
-signal:controller.signal,
-cache:'no-store'
-})
-.then(function(r){
-if(!r.ok)throw Error('HTTP '+r.status);
-return r.json();
-})
-.then(function(data){
+function jsonpRequest(url){
+
+return new Promise(function(resolve,reject){
+
+var callbackName='ituChessCallback_'+Date.now()+'_'+(++jsonpCounter);
+var script=document.createElement('script');
+var finished=false;
+
+var timer=setTimeout(function(){
+finish(Error('Chess.com request timed out'));
+},12000);
+
+function cleanup(){
 clearTimeout(timer);
-resolve(data);
-})
-.catch(function(error){
-clearTimeout(timer);
-reject(error);
-});
+script.remove();
+try{delete window[callbackName];}
+catch(e){window[callbackName]=undefined;}
+}
+
+function finish(error,data){
+if(finished)return;
+finished=true;
+cleanup();
+if(error)reject(error);
+else resolve(data);
+}
+
+window[callbackName]=function(data){
+finish(null,data);
+};
+
+script.onerror=function(){
+finish(Error('Chess.com request failed'));
+};
+
+var separator=url.indexOf('?')===-1?'?':'&';
+script.src=url+separator+'callback='+encodeURIComponent(callbackName);
+
+document.head.appendChild(script);
+
 });
 }
 
-/* TRY CONNECTIONS ONE AT A TIME */
 function chessApi(url){
 
-var sources=[
-url,
-'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
-'https://corsproxy.io/?url='+encodeURIComponent(url)
-];
-
-function attempt(index){
-if(index>=sources.length){
-return Promise.reject(Error('All connections failed'));
-}
-return fetchJSON(sources[index],7000).catch(function(){
-return attempt(index+1);
+var request=apiQueue.then(function(){
+return jsonpRequest(url);
 });
-}
 
-return attempt(0);
+apiQueue=request.catch(function(){});
+
+return request;
+
 }
 
 /* OWNER PICTURE */
 function loadAvatar(){
+
 var avatar=document.getElementById('hawk-live-avatar');
 var fallback=document.getElementById('hawk-avatar-fallback');
 
 chessApi('https://api.chess.com/pub/player/chloexx7')
 .then(function(profile){
+
 if(!profile.avatar)throw Error('No avatar');
+
 avatar.onload=function(){
 avatar.style.display='block';
 fallback.style.display='none';
 };
+
 avatar.onerror=function(){
 avatar.style.display='none';
 fallback.style.display='block';
 };
+
 avatar.src=profile.avatar;
+
 })
 .catch(function(){
 fallback.style.display='block';
 });
+
 }
 
 /* MEMBER COUNT */
 function loadMemberCount(){
+
 var count=document.getElementById('duo-member-count');
 
 chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta')
 .then(function(club){
+
 if(club.members_count==null)throw Error('No count');
+
 count.textContent=Number(club.members_count).toLocaleString();
+
 })
 .catch(function(){
 count.textContent='—';
 });
+
 }
 
 /* NEWEST MEMBERS */
@@ -405,46 +431,64 @@ list.innerHTML=
 '<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">Connecting to Chess.com…</div>';
 
 chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta/members')
+
 .then(function(data){
 
 var all=[];
 
 ['weekly','monthly','all_time'].forEach(function(group){
-(data[group]||[]).forEach(function(m){
-if(m&&m.username)all.push(m);
+
+(data[group]||[]).forEach(function(member){
+
+if(member&&member.username){
+all.push(member);
+}
+
 });
+
 });
 
 var unique={};
 
-all.forEach(function(m){
-var key=m.username.toLowerCase();
+all.forEach(function(member){
+
+var key=member.username.toLowerCase();
+
 if(!unique[key]||
-Number(m.joined||0)>Number(unique[key].joined||0)){
-unique[key]=m;
+Number(member.joined||0)>Number(unique[key].joined||0)){
+
+unique[key]=member;
+
 }
+
 });
 
 var newest=Object.keys(unique)
-.map(function(k){return unique[k];})
+.map(function(key){return unique[key];})
 .sort(function(a,b){
+
 return Number(b.joined||0)-Number(a.joined||0);
+
 })
 .slice(0,3);
 
 list.innerHTML='';
 
 if(!newest.length){
+
 list.innerHTML=
 '<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">No members were returned by Chess.com.</div>';
+
 return;
+
 }
 
-/* DISPLAY MEMBERS FIRST */
+/* CREATE THE THREE MEMBER CARDS */
 newest.forEach(function(member,index){
 
 var username=member.username;
 var lower=username.toLowerCase();
+
 var profileUrl='https://www.chess.com/member/'+encodeURIComponent(lower);
 
 var card=document.createElement('div');
@@ -468,11 +512,13 @@ nameLink.rel='noopener';
 var name=document.createElement('div');
 name.className='new-member-name';
 name.textContent='@'+username;
+
 nameLink.appendChild(name);
 info.appendChild(nameLink);
 
 var date=document.createElement('div');
 date.className='new-member-date';
+
 date.textContent=member.joined
 ?'JOINED '+new Date(Number(member.joined)*1000).toLocaleDateString()
 :'Recently joined';
@@ -486,11 +532,12 @@ rank.textContent='#'+(index+1);
 card.appendChild(avatar);
 card.appendChild(info);
 card.appendChild(rank);
+
 list.appendChild(card);
 
 });
 
-/* LOAD AVATARS SEQUENTIALLY TO AVOID TOO MANY REQUESTS */
+/* LOAD PROFILE PICTURES ONE AT A TIME */
 function loadMemberAvatar(index){
 
 if(index>=newest.length)return;
@@ -499,9 +546,13 @@ var member=newest[index];
 var lower=member.username.toLowerCase();
 
 var avatar=list.children[index];
+
 if(!avatar)return;
 
-chessApi('https://api.chess.com/pub/player/'+encodeURIComponent(lower))
+chessApi(
+'https://api.chess.com/pub/player/'+encodeURIComponent(lower)
+)
+
 .then(function(profile){
 
 if(!profile.avatar)return;
@@ -519,11 +570,15 @@ avatar.textContent='';
 avatar.appendChild(img);
 
 })
-.catch(function(){} )
+.catch(function(error){
+console.warn('Could not load avatar for '+member.username,error);
+})
 .finally(function(){
+
 setTimeout(function(){
 loadMemberAvatar(index+1);
-},400);
+},300);
+
 });
 
 }
@@ -531,27 +586,30 @@ loadMemberAvatar(index+1);
 loadMemberAvatar(0);
 
 })
+
 .catch(function(error){
 
 console.error('Newest members error:',error);
 
 list.innerHTML=
-'<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">Chess.com connection failed. Please refresh and try again.</div>';
+'<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">Could not load members. Please try again later.</div>';
 
 });
 
 }
 
-/* START */
+/* START — ALL REQUESTS ARE QUEUED */
 loadAvatar();
 loadMemberCount();
 loadNewestMembers();
 
 /* REFRESH EVERY 5 MINUTES */
 setInterval(function(){
+
 loadAvatar();
 loadMemberCount();
 loadNewestMembers();
+
 },300000);
 
 })();
