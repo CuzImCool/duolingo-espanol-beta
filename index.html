@@ -1,3 +1,4 @@
+
 <style>
 html,body{
 margin:0!important;padding:0!important;
@@ -208,11 +209,6 @@ font-size:11px;animation:crumbFade .7s ease-out forwards
 
 <div id="itu-theme">
 
-<!-- DUOLINGO MODE BUTTON -->
-<button id="preview-color-button" class="theme-button" data-hover-button>
-💚 DUOLINGO MODE
-</button>
-
 <!-- EMOJI RAIN BUTTON -->
 <button class="theme-button" data-hover-button onclick="
 var box=document.getElementById('itu-theme');
@@ -308,6 +304,7 @@ COPY CLUB LINK
 (function(){
 
 var theme=document.getElementById('itu-theme');
+if(!theme)return;
 
 /* GREEN HEART CURSOR */
 var cursor=document.createElement('span');
@@ -318,7 +315,7 @@ cursor.style.cssText=
 document.body.appendChild(cursor);
 
 document.addEventListener('mousemove',function(e){
-if(theme&&theme.contains(e.target)){
+if(theme.contains(e.target)){
 cursor.style.display='block';
 cursor.style.left=e.clientX+'px';
 cursor.style.top=e.clientY+'px';
@@ -331,17 +328,22 @@ cursor.style.display='none';
 var lastX=null,lastY=null,lastTime=0;
 
 document.addEventListener('mousemove',function(e){
-if(!theme||!theme.contains(e.target)){
+if(!theme.contains(e.target)){
 lastX=null;lastY=null;return;
 }
 
 var now=Date.now();
 if(lastX===null){
-lastX=e.clientX;lastY=e.clientY;lastTime=now;return;
+lastX=e.clientX;
+lastY=e.clientY;
+lastTime=now;
+return;
 }
 
-var dx=e.clientX-lastX,dy=e.clientY-lastY;
+var dx=e.clientX-lastX;
+var dy=e.clientY-lastY;
 var distance=Math.sqrt(dx*dx+dy*dy);
+
 if(distance<9||now-lastTime<35)return;
 
 var crumb=document.createElement('span');
@@ -349,8 +351,10 @@ crumb.className='cookie-crumb';
 crumb.textContent=Math.random()>.5?'💚':'✨';
 crumb.style.left=(e.clientX+(Math.random()*10-5))+'px';
 crumb.style.top=(e.clientY+(Math.random()*10-5))+'px';
-crumb.style.setProperty('--crumb-x',(Math.random()*24-12)+'px';
-crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px';
+
+/* FIXED SYNTAX ERRORS */
+crumb.style.setProperty('--crumb-x',(Math.random()*24-12)+'px');
+crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px');
 
 document.body.appendChild(crumb);
 setTimeout(function(){crumb.remove();},750);
@@ -360,84 +364,148 @@ lastY=e.clientY;
 lastTime=now;
 });
 
-/* CHESS.COM API PROXY */
+/* CHESS.COM API WITH BACKUP CONNECTIONS */
 function chessApi(url){
-return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
+
+var encoded=encodeURIComponent(url);
+
+var sources=[
+url,
+'https://api.allorigins.win/raw?url='+encoded,
+'https://corsproxy.io/?url='+encoded
+];
+
+function attempt(index){
+if(index>=sources.length){
+return Promise.reject(Error('All API connections failed'));
+}
+
+return fetch(sources[index])
+.then(function(response){
+if(!response.ok)throw Error('API request failed');
+return response.json();
+})
+.then(function(data){
+if(!data||typeof data!=='object'){
+throw Error('Invalid API data');
+}
+return data;
+})
+.catch(function(){
+return attempt(index+1);
+});
+}
+
+return attempt(0);
 }
 
 /* OWNER AVATAR */
-function loadAvatar(username,imageId,fallbackId,letter){
-var avatar=document.getElementById(imageId);
-var fallback=document.getElementById(fallbackId);
+function loadAvatar(){
+
+var avatar=document.getElementById('hawk-live-avatar');
+var fallback=document.getElementById('hawk-avatar-fallback');
+
 if(!avatar||!fallback)return;
 
-chessApi('https://api.chess.com/pub/player/'+username)
-.then(function(r){if(!r.ok)throw Error('Avatar request failed');return r.json();})
+chessApi('https://api.chess.com/pub/player/chloexx7')
 .then(function(profile){
-if(profile.avatar){
+
+if(!profile.avatar){
+throw Error('No avatar returned');
+}
+
 avatar.onload=function(){
 avatar.style.display='block';
 fallback.style.display='none';
 };
+
 avatar.onerror=function(){
 avatar.style.display='none';
 fallback.style.display='block';
 };
+
 avatar.src=profile.avatar;
-}
+
 })
-.catch(function(){fallback.textContent=letter;});
+.catch(function(){
+avatar.style.display='none';
+fallback.style.display='block';
+});
 }
 
 /* MEMBER COUNT */
 function loadMemberCount(){
-chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta')
-.then(function(r){if(!r.ok)throw Error('Club count request failed');return r.json();})
-.then(function(club){
+
 var count=document.getElementById('duo-member-count');
-if(count&&club.members_count!=null)count.textContent=club.members_count;
+if(!count)return;
+
+chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta')
+.then(function(club){
+
+if(club.members_count==null){
+throw Error('Member count unavailable');
+}
+
+count.textContent=Number(club.members_count).toLocaleString();
+
 })
 .catch(function(){
-var count=document.getElementById('duo-member-count');
-if(count)count.textContent='—';
+count.textContent='—';
 });
 }
 
-/* AUTOMATIC NEWEST MEMBERS */
+/* NEWEST MEMBERS */
 function loadNewestMembers(){
+
 var list=document.getElementById('itu-new-members');
 if(!list)return;
 
 chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta/members')
-.then(function(r){if(!r.ok)throw Error('Members request failed');return r.json();})
 .then(function(data){
 
 var all=[];
-['weekly','monthly','all_time'].forEach(function(group){
-(data[group]||[]).forEach(function(m){
-if(m&&m.username)all.push(m);
-});
-});
 
-var unique={};
-all.forEach(function(m){
-var key=m.username.toLowerCase();
-if(!unique[key]||Number(m.joined||0)>Number(unique[key].joined||0)){
-unique[key]=m;
+['weekly','monthly','all_time'].forEach(function(group){
+
+(data[group]||[]).forEach(function(member){
+if(member&&member.username){
+all.push(member);
 }
 });
 
-var newest=Object.keys(unique).map(function(k){return unique[k];})
-.sort(function(a,b){return Number(b.joined||0)-Number(a.joined||0);})
+});
+
+/* REMOVE DUPLICATES */
+var unique={};
+
+all.forEach(function(member){
+
+var key=member.username.toLowerCase();
+
+if(!unique[key]||
+Number(member.joined||0)>Number(unique[key].joined||0)){
+unique[key]=member;
+}
+
+});
+
+/* SORT BY JOIN DATE */
+var newest=Object.keys(unique)
+.map(function(key){return unique[key];})
+.sort(function(a,b){
+return Number(b.joined||0)-Number(a.joined||0);
+})
 .slice(0,3);
 
 list.innerHTML='';
 
 if(!newest.length){
-list.innerHTML='<div style="text-align:center;color:#a4ff68;padding:10px;font-size:12px">No member entries returned.</div>';
+list.innerHTML=
+'<div style="text-align:center;color:#a4ff68;padding:10px;font-size:12px">No member entries returned.</div>';
 return;
 }
 
+/* CREATE MEMBER CARDS */
 newest.forEach(function(member,index){
 
 var username=member.username;
@@ -446,7 +514,8 @@ var lower=username.toLowerCase();
 var card=document.createElement('div');
 card.className='new-member-card';
 
-var profileUrl='https://www.chess.com/member/'+encodeURIComponent(lower);
+var profileUrl=
+'https://www.chess.com/member/'+encodeURIComponent(lower);
 
 var avatar=document.createElement('a');
 avatar.className='new-member-avatar';
@@ -466,14 +535,17 @@ nameLink.rel='noopener';
 var name=document.createElement('div');
 name.className='new-member-name';
 name.textContent='@'+username;
+
 nameLink.appendChild(name);
 info.appendChild(nameLink);
 
 var date=document.createElement('div');
 date.className='new-member-date';
+
 date.textContent=member.joined
 ?'JOINED '+new Date(Number(member.joined)*1000).toLocaleDateString()
 :'Recently joined';
+
 info.appendChild(date);
 
 var rank=document.createElement('div');
@@ -483,37 +555,51 @@ rank.textContent='#'+(index+1);
 card.appendChild(avatar);
 card.appendChild(info);
 card.appendChild(rank);
+
 list.appendChild(card);
 
-/* MEMBER AVATAR */
-chessApi('https://api.chess.com/pub/player/'+encodeURIComponent(lower))
-.then(function(r){if(!r.ok)throw Error();return r.json();})
+/* LOAD ACTUAL MEMBER AVATAR */
+chessApi(
+'https://api.chess.com/pub/player/'+encodeURIComponent(lower)
+)
 .then(function(profile){
-if(profile.avatar){
+
+if(!profile.avatar)return;
+
 var img=document.createElement('img');
-img.alt='';
+img.alt=username;
 img.src=profile.avatar;
+
 img.onerror=function(){
+img.remove();
 avatar.textContent=username.charAt(0).toUpperCase();
 };
+
 avatar.textContent='';
 avatar.appendChild(img);
-}
+
 })
 .catch(function(){});
+
 });
+
 })
 .catch(function(){
-list.innerHTML='<div style="text-align:center;color:#a4ff68;padding:10px;font-size:12px">Newest members could not load right now.</div>';
+
+list.innerHTML=
+'<div style="text-align:center;color:#a4ff68;padding:10px;font-size:12px">Could not connect to Chess.com. Please try again later.</div>';
+
 });
 }
 
-loadAvatar('chloexx7','hawk-live-avatar','hawk-avatar-fallback','C');
+/* INITIAL LOAD */
+loadAvatar();
 loadMemberCount();
 loadNewestMembers();
 
 /* REFRESH EVERY 5 MINUTES */
 setInterval(function(){
+loadAvatar();
 loadMemberCount();
 loadNewestMembers();
 },300000);
