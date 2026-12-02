@@ -5,7 +5,6 @@ margin:0!important;padding:0!important;
 background:#07180c!important;overflow-x:hidden!important
 }
 #itu-theme,#itu-theme *{box-sizing:border-box}
-
 #itu-theme{
 width:100%;max-width:460px;margin:0 auto;
 line-height:1.4;position:relative;
@@ -17,17 +16,14 @@ box-shadow:0 0 18px #42ff55;overflow:hidden;
 --theme-accent2:#58e66a;
 --theme-border:#62d957;
 --theme-glow:#42ff55;
---theme-soft:#286d35;
 --theme-panel:linear-gradient(145deg,#173d20,#204b29,#15371c);
 }
-
 #itu-theme a,#itu-theme a:visited{
 color:#a4ff68!important;text-decoration:none!important
 }
 #itu-theme a:hover{
 color:#fff!important;text-shadow:0 0 9px #42ff55!important
 }
-
 #itu-theme button{
 font-family:Arial,sans-serif;transition:all .22s ease;cursor:pointer
 }
@@ -40,8 +36,7 @@ display:block;width:100%;
 background:linear-gradient(135deg,#1c4524,#24552b,#163b1c);
 color:var(--theme-accent);border:1px solid var(--theme-border);
 border-radius:10px;padding:12px;font-weight:bold;
-letter-spacing:2px;box-shadow:0 0 8px #42ff55;
-margin-bottom:9px
+letter-spacing:2px;box-shadow:0 0 8px #42ff55;margin-bottom:9px
 }
 
 /* EMOJI RAIN */
@@ -52,8 +47,7 @@ filter:drop-shadow(0 0 7px #65ff68)
 }
 @keyframes cookieFall{
 0%{transform:translateY(-30px) rotate(0);opacity:0}
-10%{opacity:1}
-90%{opacity:1}
+10%{opacity:1}90%{opacity:1}
 100%{transform:translateY(650px) rotate(360deg);opacity:0}
 }
 
@@ -76,7 +70,7 @@ background:linear-gradient(90deg,transparent,#a4ff68,#58e66a,transparent);
 box-shadow:0 0 9px #42ff55;border-radius:5px
 }
 
-/* OWNER CARD */
+/* OWNER */
 #itu-theme .hawk-profile{
 text-align:center;padding:22px 12px 24px;margin:8px 0 12px;
 border:1px solid var(--theme-border);border-radius:13px;
@@ -127,8 +121,7 @@ color:var(--theme-accent);margin-bottom:7px
 }
 #itu-theme .member-number{
 font-size:46px;font-weight:1000;line-height:1.15;
-color:var(--theme-accent2);
-text-shadow:0 0 10px var(--theme-glow)
+color:var(--theme-accent2);text-shadow:0 0 10px var(--theme-glow)
 }
 #itu-theme .member-caption{
 font-size:11px;font-weight:900;letter-spacing:3px;
@@ -142,7 +135,7 @@ display:inline-block;width:8px;height:8px;border-radius:50%;
 background:#35d66f;margin-right:5px;box-shadow:0 0 8px #35d66f
 }
 
-/* NEWEST MEMBERS PANEL */
+/* NEWEST MEMBERS */
 #itu-theme .new-members-box{
 background:var(--theme-panel);border:1px solid var(--theme-border);
 border-radius:13px;padding:12px;margin:12px 0 16px;transition:.25s
@@ -152,12 +145,9 @@ text-align:center;font-size:12px;font-weight:1000;letter-spacing:3px;
 color:var(--theme-accent);padding:5px 0 11px;margin-bottom:12px;
 border-bottom:1px solid var(--theme-border)
 }
-
-/* MEMBER ROWS */
 #itu-theme .new-member-card{
 display:flex;align-items:center;gap:12px;
-padding:10px;margin-bottom:9px;
-min-height:76px;
+padding:10px;margin-bottom:9px;min-height:76px;
 background:linear-gradient(145deg,#102b16,#183d20,#0b2612);
 border:1px solid #397f43;border-radius:10px;transition:all .2s
 }
@@ -186,8 +176,6 @@ font-size:10px;color:#b6c8b6;margin-top:3px;letter-spacing:.5px
 font-size:10px;color:var(--theme-accent);
 letter-spacing:1px;white-space:nowrap;font-weight:900
 }
-
-/* FOOTER */
 #itu-theme .itu-footer{
 text-align:center;color:#a4ff68;
 font-size:10px;letter-spacing:4px;padding:12px 0 15px
@@ -195,8 +183,6 @@ font-size:10px;letter-spacing:4px;padding:12px 0 15px
 #itu-theme .itu-divider{
 height:1px;background:#62d957;margin:6px 0 10px
 }
-
-/* HEART TRAIL */
 #itu-theme .cookie-crumb{
 position:fixed;z-index:2147483646;pointer-events:none;
 font-size:11px;animation:crumbFade .7s ease-out forwards
@@ -209,7 +195,6 @@ font-size:11px;animation:crumbFade .7s ease-out forwards
 
 <div id="itu-theme">
 
-<!-- EMOJI RAIN BUTTON -->
 <button class="theme-button" data-hover-button onclick="
 var box=document.getElementById('itu-theme');
 var treats=['🦉','💚','✨'];
@@ -228,32 +213,24 @@ setTimeout(function(){f.remove()},6500);
 }
 ">🦉 💚 ✨</button>
 
-<!-- TITLE -->
 <div class="preview-header">
 <div class="preview-title">DUOLINGO</div>
 <div class="preview-underline"></div>
 </div>
 
-<!-- OWNER CARD -->
 <div class="hawk-profile">
 <div class="hawk-owner-label">✦ OWNER ✦</div>
-
-<a class="profile-name-link"
-href="https://www.chess.com/member/chloexx7"
-target="_blank" rel="noopener">
-
+<a href="https://www.chess.com/member/chloexx7" target="_blank" rel="noopener">
 <div class="hawk-avatar-wrap">
 <div class="hawk-avatar-inner">
 <span id="hawk-avatar-fallback">C</span>
 <img id="hawk-live-avatar" alt="">
 </div>
 </div>
-
 <div class="hawk-name">@ChloeXX7</div>
 </a>
 </div>
 
-<!-- MEMBER COUNT -->
 <div class="member-counter">
 <div class="member-heading">✦ MEMBERS ✦</div>
 <div class="member-number" id="duo-member-count">—</div>
@@ -263,10 +240,8 @@ target="_blank" rel="noopener">
 </div>
 </div>
 
-<!-- NEWEST MEMBERS -->
 <div class="new-members-box">
 <div class="new-members-heading">✦ NEWEST MEMBERS ✦</div>
-
 <div id="itu-new-members">
 <div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">
 Loading newest members…
@@ -274,16 +249,12 @@ Loading newest members…
 </div>
 </div>
 
-<!-- FOOTER -->
 <div class="itu-footer">
-D U O L I N G O &nbsp; • &nbsp; 💚 &nbsp; • &nbsp; E S T . &nbsp; 2 0 2 6
+D U O L O N G O &nbsp; • &nbsp; 💚 &nbsp; • &nbsp; E S T . &nbsp; 2 0 2 6
 </div>
-
 <div class="itu-divider"></div>
 
-<!-- COPY CLUB LINK -->
-<button class="theme-button" data-hover-button
-onclick="
+<button class="theme-button" data-hover-button onclick="
 var temp=document.createElement('textarea');
 temp.value='https://www.chess.com/club/duolingo-espanol-beta';
 temp.style.position='fixed';
@@ -292,9 +263,7 @@ document.body.appendChild(temp);
 temp.select();
 try{
 this.innerText=document.execCommand('copy')?'✓ COPIED!':'COPY FAILED';
-}catch(e){
-this.innerText='COPY FAILED';
-}
+}catch(e){this.innerText='COPY FAILED';}
 document.body.removeChild(temp);
 " style="margin-top:8px">
 COPY CLUB LINK
@@ -306,12 +275,10 @@ COPY CLUB LINK
 var theme=document.getElementById('itu-theme');
 if(!theme)return;
 
-/* GREEN HEART CURSOR */
+/* HEART CURSOR */
 var cursor=document.createElement('span');
-cursor.id='itu-cookie-cursor';
 cursor.textContent='💚';
-cursor.style.cssText=
-'position:fixed;z-index:2147483647;pointer-events:none;display:none;font-size:22px;transform:translate(3px,3px);filter:drop-shadow(0 0 8px #54ff68)';
+cursor.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;display:none;font-size:22px;filter:drop-shadow(0 0 8px #54ff68)';
 document.body.appendChild(cursor);
 
 document.addEventListener('mousemove',function(e){
@@ -319,79 +286,72 @@ if(theme.contains(e.target)){
 cursor.style.display='block';
 cursor.style.left=e.clientX+'px';
 cursor.style.top=e.clientY+'px';
-}else{
-cursor.style.display='none';
-}
+}else{cursor.style.display='none';}
 });
 
-/* HEART + SPARKLE TRAIL */
+/* SPARKLE TRAIL */
 var lastX=null,lastY=null,lastTime=0;
-
 document.addEventListener('mousemove',function(e){
-if(!theme.contains(e.target)){
-lastX=null;lastY=null;return;
-}
-
+if(!theme.contains(e.target)){lastX=null;lastY=null;return;}
 var now=Date.now();
-if(lastX===null){
-lastX=e.clientX;
-lastY=e.clientY;
-lastTime=now;
-return;
-}
-
-var dx=e.clientX-lastX;
-var dy=e.clientY-lastY;
-var distance=Math.sqrt(dx*dx+dy*dy);
-
-if(distance<9||now-lastTime<35)return;
+if(lastX===null){lastX=e.clientX;lastY=e.clientY;lastTime=now;return;}
+var dx=e.clientX-lastX,dy=e.clientY-lastY;
+if(Math.sqrt(dx*dx+dy*dy)<9||now-lastTime<35)return;
 
 var crumb=document.createElement('span');
 crumb.className='cookie-crumb';
 crumb.textContent=Math.random()>.5?'💚':'✨';
-crumb.style.left=(e.clientX+(Math.random()*10-5))+'px';
-crumb.style.top=(e.clientY+(Math.random()*10-5))+'px';
-
-/* FIXED SYNTAX ERRORS */
+crumb.style.left=e.clientX+'px';
+crumb.style.top=e.clientY+'px';
 crumb.style.setProperty('--crumb-x',(Math.random()*24-12)+'px');
 crumb.style.setProperty('--crumb-y',(8+Math.random()*18)+'px');
-
 document.body.appendChild(crumb);
 setTimeout(function(){crumb.remove();},750);
-
-lastX=e.clientX;
-lastY=e.clientY;
-lastTime=now;
+lastX=e.clientX;lastY=e.clientY;lastTime=now;
 });
 
-/* CHESS.COM API WITH BACKUP CONNECTIONS */
-function chessApi(url){
+/* API CONNECTION WITH TIMEOUT */
+function fetchJSON(url,timeout){
+return new Promise(function(resolve,reject){
+var controller=new AbortController();
+var timer=setTimeout(function(){
+controller.abort();
+reject(Error('Request timed out'));
+},timeout||7000);
 
-var encoded=encodeURIComponent(url);
+fetch(url,{
+signal:controller.signal,
+cache:'no-store'
+})
+.then(function(r){
+if(!r.ok)throw Error('HTTP '+r.status);
+return r.json();
+})
+.then(function(data){
+clearTimeout(timer);
+resolve(data);
+})
+.catch(function(error){
+clearTimeout(timer);
+reject(error);
+});
+});
+}
+
+/* TRY CONNECTIONS ONE AT A TIME */
+function chessApi(url){
 
 var sources=[
 url,
-'https://api.allorigins.win/raw?url='+encoded,
-'https://corsproxy.io/?url='+encoded
+'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+'https://corsproxy.io/?url='+encodeURIComponent(url)
 ];
 
 function attempt(index){
 if(index>=sources.length){
-return Promise.reject(Error('All API connections failed'));
+return Promise.reject(Error('All connections failed'));
 }
-
-return fetch(sources[index])
-.then(function(response){
-if(!response.ok)throw Error('API request failed');
-return response.json();
-})
-.then(function(data){
-if(!data||typeof data!=='object'){
-throw Error('Invalid API data');
-}
-return data;
-})
-.catch(function(){
+return fetchJSON(sources[index],7000).catch(function(){
 return attempt(index+1);
 });
 }
@@ -399,55 +359,37 @@ return attempt(index+1);
 return attempt(0);
 }
 
-/* OWNER AVATAR */
+/* OWNER PICTURE */
 function loadAvatar(){
-
 var avatar=document.getElementById('hawk-live-avatar');
 var fallback=document.getElementById('hawk-avatar-fallback');
 
-if(!avatar||!fallback)return;
-
 chessApi('https://api.chess.com/pub/player/chloexx7')
 .then(function(profile){
-
-if(!profile.avatar){
-throw Error('No avatar returned');
-}
-
+if(!profile.avatar)throw Error('No avatar');
 avatar.onload=function(){
 avatar.style.display='block';
 fallback.style.display='none';
 };
-
 avatar.onerror=function(){
 avatar.style.display='none';
 fallback.style.display='block';
 };
-
 avatar.src=profile.avatar;
-
 })
 .catch(function(){
-avatar.style.display='none';
 fallback.style.display='block';
 });
 }
 
 /* MEMBER COUNT */
 function loadMemberCount(){
-
 var count=document.getElementById('duo-member-count');
-if(!count)return;
 
 chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta')
 .then(function(club){
-
-if(club.members_count==null){
-throw Error('Member count unavailable');
-}
-
+if(club.members_count==null)throw Error('No count');
 count.textContent=Number(club.members_count).toLocaleString();
-
 })
 .catch(function(){
 count.textContent='—';
@@ -458,7 +400,9 @@ count.textContent='—';
 function loadNewestMembers(){
 
 var list=document.getElementById('itu-new-members');
-if(!list)return;
+
+list.innerHTML=
+'<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">Connecting to Chess.com…</div>';
 
 chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta/members')
 .then(function(data){
@@ -466,32 +410,23 @@ chessApi('https://api.chess.com/pub/club/duolingo-espanol-beta/members')
 var all=[];
 
 ['weekly','monthly','all_time'].forEach(function(group){
-
-(data[group]||[]).forEach(function(member){
-if(member&&member.username){
-all.push(member);
-}
+(data[group]||[]).forEach(function(m){
+if(m&&m.username)all.push(m);
+});
 });
 
-});
-
-/* REMOVE DUPLICATES */
 var unique={};
 
-all.forEach(function(member){
-
-var key=member.username.toLowerCase();
-
+all.forEach(function(m){
+var key=m.username.toLowerCase();
 if(!unique[key]||
-Number(member.joined||0)>Number(unique[key].joined||0)){
-unique[key]=member;
+Number(m.joined||0)>Number(unique[key].joined||0)){
+unique[key]=m;
 }
-
 });
 
-/* SORT BY JOIN DATE */
 var newest=Object.keys(unique)
-.map(function(key){return unique[key];})
+.map(function(k){return unique[k];})
 .sort(function(a,b){
 return Number(b.joined||0)-Number(a.joined||0);
 })
@@ -501,21 +436,19 @@ list.innerHTML='';
 
 if(!newest.length){
 list.innerHTML=
-'<div style="text-align:center;color:#a4ff68;padding:10px;font-size:12px">No member entries returned.</div>';
+'<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">No members were returned by Chess.com.</div>';
 return;
 }
 
-/* CREATE MEMBER CARDS */
+/* DISPLAY MEMBERS FIRST */
 newest.forEach(function(member,index){
 
 var username=member.username;
 var lower=username.toLowerCase();
+var profileUrl='https://www.chess.com/member/'+encodeURIComponent(lower);
 
 var card=document.createElement('div');
 card.className='new-member-card';
-
-var profileUrl=
-'https://www.chess.com/member/'+encodeURIComponent(lower);
 
 var avatar=document.createElement('a');
 avatar.className='new-member-avatar';
@@ -535,13 +468,11 @@ nameLink.rel='noopener';
 var name=document.createElement('div');
 name.className='new-member-name';
 name.textContent='@'+username;
-
 nameLink.appendChild(name);
 info.appendChild(nameLink);
 
 var date=document.createElement('div');
 date.className='new-member-date';
-
 date.textContent=member.joined
 ?'JOINED '+new Date(Number(member.joined)*1000).toLocaleDateString()
 :'Recently joined';
@@ -555,44 +486,63 @@ rank.textContent='#'+(index+1);
 card.appendChild(avatar);
 card.appendChild(info);
 card.appendChild(rank);
-
 list.appendChild(card);
 
-/* LOAD ACTUAL MEMBER AVATAR */
-chessApi(
-'https://api.chess.com/pub/player/'+encodeURIComponent(lower)
-)
+});
+
+/* LOAD AVATARS SEQUENTIALLY TO AVOID TOO MANY REQUESTS */
+function loadMemberAvatar(index){
+
+if(index>=newest.length)return;
+
+var member=newest[index];
+var lower=member.username.toLowerCase();
+
+var avatar=list.children[index];
+if(!avatar)return;
+
+chessApi('https://api.chess.com/pub/player/'+encodeURIComponent(lower))
 .then(function(profile){
 
 if(!profile.avatar)return;
 
 var img=document.createElement('img');
-img.alt=username;
+img.alt='';
 img.src=profile.avatar;
 
 img.onerror=function(){
 img.remove();
-avatar.textContent=username.charAt(0).toUpperCase();
+avatar.textContent=member.username.charAt(0).toUpperCase();
 };
 
 avatar.textContent='';
 avatar.appendChild(img);
 
 })
-.catch(function(){});
-
+.catch(function(){} )
+.finally(function(){
+setTimeout(function(){
+loadMemberAvatar(index+1);
+},400);
 });
 
-})
-.catch(function(){
-
-list.innerHTML=
-'<div style="text-align:center;color:#a4ff68;padding:10px;font-size:12px">Could not connect to Chess.com. Please try again later.</div>';
-
-});
 }
 
-/* INITIAL LOAD */
+loadMemberAvatar(0);
+
+})
+.catch(function(error){
+
+console.error('Newest members error:',error);
+
+list.innerHTML=
+'<div style="text-align:center;color:#a4ff68;padding:12px;font-size:12px">Chess.com connection failed. Please refresh and try again.</div>';
+
+});
+
+}
+
+/* START */
 loadAvatar();
 loadMemberCount();
 loadNewestMembers();
